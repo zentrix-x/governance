@@ -33,7 +33,7 @@ import { getNetwork, getProvider } from 'modules/wallet/selectors'
 import { Network } from 'modules/wallet/types'
 import { getAddress } from 'decentraland-dapps/dist/modules/wallet/selectors'
 import { Web3Provider } from '@ethersproject/providers'
-import { push } from 'connected-react-router'
+import { replace } from 'connected-react-router'
 import { locations } from 'routing/locations'
 import { getNewProposalParams } from 'routing/selectors'
 import { AggregatedVote } from './types'
@@ -124,7 +124,7 @@ function* createQuestion(action: CreateQuestionRequestAction) {
     yield put(createQuestionSuccess())
 
     const query: NewProposalParams = yield select(getNewProposalParams)
-    yield put(push(locations.root({ ...query, completed: true })))
+    yield put(replace(locations.root({ ...query, completed: true })))
   } catch (err) {
     yield put(createQuestionFailure(err.message))
   }
@@ -146,7 +146,7 @@ function* createBan(action: CreateBanRequestAction) {
     yield put(createBanSuccess())
 
     const query: NewProposalParams = yield select(getNewProposalParams)
-    yield put(push(locations.root({ ...query, completed: true })))
+    yield put(replace(locations.root({ ...query, completed: true })))
   } catch (err) {
     yield put(createBanFailure(err.message))
   }
@@ -169,7 +169,7 @@ function* createCatalyst(action: CreateCatalystRequestAction) {
     yield put(createCatalystSuccess())
 
     const query: NewProposalParams = yield select(getNewProposalParams)
-    yield put(push(locations.root({ ...query, completed: true })))
+    yield put(replace(locations.root({ ...query, completed: true })))
   } catch (err) {
     yield put(createCatalystFailure(err.message))
   }
@@ -192,7 +192,7 @@ function* createPoi(action: CreatePoiRequestAction) {
     yield put(createPoiSuccess())
 
     const query: NewProposalParams = yield select(getNewProposalParams)
-    yield put(push(locations.root({ ...query, completed: true })))
+    yield put(replace(locations.root({ ...query, completed: true })))
   } catch (err) {
     yield put(createPoiFailure(err.message))
   }
